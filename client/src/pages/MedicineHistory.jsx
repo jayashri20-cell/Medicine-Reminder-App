@@ -1,0 +1,121 @@
+
+import { useEffect, useState } from "react";
+import Sidebar from "../components/Sidebar";
+
+function MedicineHistory() {
+  const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        const response = await fetch(
+          "http://localhost:5000/api/medicines",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          alert(data.message || "Unable to fetch medicine history");
+          return;
+        }
+
+        const today = new Date();
+
+        const todayMedicines = data.filter((medicine) => {
+          const medicineDate = new Date(medicine.date);
+
+          const isToday =
+            medicineDate.getFullYear() === today.getFullYear() &&
+            medicineDate.getMonth() === today.getMonth() &&
+            medicineDate.getDate() === today.getDate();
+
+          return isToday && medicine.status === "Taken";
+        });
+
+        setHistory(todayMedicines);
+      } catch {
+        alert("Unable to connect to server");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  return (
+    <div className="medbuddy-layout">
+      <Sidebar />
+
+      <main className="medbuddy-main">
+        <header className="medbuddy-header">
+          <h2>Medicine History</h2>
+        </header>
+
+        <div className="medbuddy-content">
+          <div className="add-page-heading">
+            <div>
+              <h1>Today's Taken Medicines 📋</h1>
+              <p>Medicines marked as Taken for today's schedule.</p>
+            </div>
+          </div>
+
+          <section className="summary-cards">
+            <div className="summary-card">
+              <div className="summary-icon green">✓</div>
+              <h2>{history.length}</h2>
+              <p>Taken Today</p>
+            </div>
+          </section>
+
+          <section className="content-card">
+            <div className="card-heading">
+              <h2>Taken Medicines</h2>
+              <span>{history.length} Records</span>
+            </div>
+
+            {loading ? (
+              <p>Loading medicine history...</p>
+            ) : history.length === 0 ? (
+              <p>No medicines marked as Taken today.</p>
+            ) : (
+              <div className="medicine-table">
+                <div className="medicine-table-header">
+                  <span>Medicine Name</span>
+                  <span>Dosage</span>
+                  <span>Date & Time</span>
+                  <span>Status</span>
+                </div>
+
+                {history.map((item) => (
+                  <div className="medicine-table-row" key={item._id}>
+                    <span>{item.medicineName}</span>
+                    <span>{item.dosage}</span>
+                    <span>
+                      {new Date(item.date).toLocaleDateString("en-IN")}
+                      <br />
+                      {item.time}
+                    </span>
+                    <span className="dose-status taken">
+                      {item.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default MedicineHistory;
