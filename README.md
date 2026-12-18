@@ -112,7 +112,7 @@ node index.js
 Backend runs on:
 
 ```text
-http://localhost:5000
+https://medbuddy-backend-ja17.onrender.com
 ```
 
 ### 5. Install Frontend Dependencies

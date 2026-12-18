@@ -25,7 +25,7 @@ function EditMedicine() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/medicines/${id}`,
+          `https://medbuddy-backend-ja17.onrender.com/api/medicines/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -84,7 +84,7 @@ function EditMedicine() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/medicines/${id}`,
+        `https://medbuddy-backend-ja17.onrender.com/api/medicines/${id}`,
         {
           method: "PUT",
           headers: {

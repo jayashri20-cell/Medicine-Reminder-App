@@ -13,7 +13,7 @@ function Dashboard() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/medicines",
+          "https://medbuddy-backend-ja17.onrender.com/api/medicines",
           {
             headers: {
               Authorization: `Bearer ${token}`,

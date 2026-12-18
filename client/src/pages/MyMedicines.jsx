@@ -23,7 +23,7 @@ function MyMedicines() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/medicines",
+          "https://medbuddy-backend-ja17.onrender.com/api/medicines",
           {
             method: "GET",
             headers: {
@@ -83,7 +83,7 @@ function MyMedicines() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/medicines/${id}/taken`,
+        `https://medbuddy-backend-ja17.onrender.com/api/medicines/${id}/taken`,
         {
           method: "PATCH",
           headers: {
@@ -135,7 +135,7 @@ function MyMedicines() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/medicines/${id}`,
+        `https://medbuddy-backend-ja17.onrender.com/api/medicines/${id}`,
         {
           method: "DELETE",
           headers: {
