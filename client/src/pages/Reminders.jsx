@@ -6,7 +6,6 @@ function Reminders() {
   const [medicines, setMedicines] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // FETCH MEDICINES
   useEffect(() => {
     let isMounted = true;
 
@@ -61,7 +60,6 @@ function Reminders() {
     };
   }, []);
 
-  // GET MEDICINE DATE AND TIME
   const getMedicineDateTime = (medicine) => {
     const medicineDate = new Date(medicine.date);
 
@@ -80,7 +78,6 @@ function Reminders() {
 
   const now = new Date();
 
-  // TODAY START AND END
   const todayStart = new Date(
     now.getFullYear(),
     now.getMonth(),
@@ -93,47 +90,38 @@ function Reminders() {
     now.getDate() + 1
   );
 
-  // ONLY PENDING MEDICINES
   const pendingMedicines = medicines.filter(
     (medicine) => (medicine.status || "Pending") === "Pending"
   );
 
-  // TODAY'S MEDICINES THAT ARE STILL DUE
   const todayMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
-
     return date >= now && date >= todayStart && date < tomorrowStart;
   });
 
-  // UPCOMING MEDICINES FROM TOMORROW ONWARDS
   const upcomingMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
-
     return date >= tomorrowStart;
   });
 
-  // OVERDUE MEDICINES
   const overdueMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
-
     return date < now;
   });
 
-  // SORT MEDICINES BY DATE AND TIME
   const sortByTime = (items) =>
     [...items].sort(
       (a, b) =>
         getMedicineDateTime(a) - getMedicineDateTime(b)
     );
 
-  // DISPLAY MEDICINE LIST
   const renderMedicineList = (items, emptyMessage, badgeText) => {
     if (loading) {
-      return <p>Loading medicines...</p>;
+      return <p className="reminder-empty">Loading medicines...</p>;
     }
 
     if (items.length === 0) {
-      return <p>{emptyMessage}</p>;
+      return <p className="reminder-empty">{emptyMessage}</p>;
     }
 
     return (
@@ -143,7 +131,7 @@ function Reminders() {
             className="dose-item reminder-item"
             key={medicine._id}
           >
-            <div>
+            <div className="reminder-medicine-info">
               <strong>
                 {medicine.medicineName} - {medicine.dosage}
               </strong>
@@ -183,56 +171,88 @@ function Reminders() {
             </div>
           </div>
 
-          {/* UPCOMING REMINDERS */}
-          <div className="content-card reminders-card">
-            <h3>
-              Upcoming Reminders ({upcomingMedicines.length})
-            </h3>
+          <div className="reminders-grid">
 
-            {renderMedicineList(
-              upcomingMedicines,
-              "No upcoming reminders.",
-              "Upcoming"
-            )}
-          </div>
+            <div className="content-card reminders-card">
+              <div className="reminder-card-heading">
+                <span className="reminder-card-icon upcoming-icon">
+                  📅
+                </span>
+                <h3>
+                  Upcoming Reminders
+                  <span className="reminder-count">
+                    {upcomingMedicines.length}
+                  </span>
+                </h3>
+              </div>
 
-          {/* TODAY REMINDERS */}
-          <div className="content-card reminders-card">
-            <h3>
-              Today's Reminders ({todayMedicines.length})
-            </h3>
+              {renderMedicineList(
+                upcomingMedicines,
+                "No upcoming reminders.",
+                "Upcoming"
+              )}
+            </div>
 
-            {renderMedicineList(
-              todayMedicines,
-              "No pending reminders for today.",
-              "Today"
-            )}
-          </div>
+            <div className="content-card reminders-card">
+              <div className="reminder-card-heading">
+                <span className="reminder-card-icon today-icon">
+                  ⏰
+                </span>
+                <h3>
+                  Today's Reminders
+                  <span className="reminder-count">
+                    {todayMedicines.length}
+                  </span>
+                </h3>
+              </div>
 
-          {/* OVERDUE REMINDERS */}
-          <div className="content-card reminders-card">
-            <h3>
-              Overdue Reminders ({overdueMedicines.length})
-            </h3>
+              {renderMedicineList(
+                todayMedicines,
+                "No pending reminders for today.",
+                "Today"
+              )}
+            </div>
 
-            {renderMedicineList(
-              overdueMedicines,
-              "No overdue medicines found.",
-              "Overdue"
-            )}
-          </div>
+            <div className="content-card reminders-card">
+              <div className="reminder-card-heading">
+                <span className="reminder-card-icon overdue-icon">
+                  ⚠️
+                </span>
+                <h3>
+                  Overdue Reminders
+                  <span className="reminder-count">
+                    {overdueMedicines.length}
+                  </span>
+                </h3>
+              </div>
 
-          {/* ALL PENDING REMINDERS */}
-          <div className="content-card reminders-card">
-            <h3>
-              All Pending Reminders ({pendingMedicines.length})
-            </h3>
+              {renderMedicineList(
+                overdueMedicines,
+                "No overdue medicines found.",
+                "Overdue"
+              )}
+            </div>
 
-            {renderMedicineList(
-              pendingMedicines,
-              "No pending medicines found.",
-              "Pending"
-            )}
+            <div className="content-card reminders-card">
+              <div className="reminder-card-heading">
+                <span className="reminder-card-icon pending-icon">
+                  💊
+                </span>
+                <h3>
+                  All Pending Reminders
+                  <span className="reminder-count">
+                    {pendingMedicines.length}
+                  </span>
+                </h3>
+              </div>
+
+              {renderMedicineList(
+                pendingMedicines,
+                "No pending medicines found.",
+                "Pending"
+              )}
+            </div>
+
           </div>
         </section>
       </main>

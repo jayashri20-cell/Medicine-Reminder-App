@@ -11,7 +11,6 @@ import MyMedicines from "./pages/MyMedicines";
 import TodayMedicines from "./pages/TodayMedicines";
 import PendingMedicines from "./pages/PendingMedicines";
 import MedicineHistory from "./pages/MedicineHistory";
-import HealthAlerts from "./pages/HealthAlerts";
 import Reminders from "./pages/Reminders";
 import HealthProfile from "./pages/HealthProfile";
 import Settings from "./pages/Settings";
@@ -30,7 +29,6 @@ function App() {
         <Route path="/today-medicines" element={<TodayMedicines />} />
         <Route path="/pending-medicines" element={<PendingMedicines />} />
         <Route path="/medicine-history" element={<MedicineHistory />} />
-        <Route path="/health-alerts" element={<HealthAlerts />} />
         <Route path="/reminders" element={<Reminders />} />
         <Route path="/health-profile" element={<HealthProfile />} />
         <Route path="/settings" element={<Settings />} />

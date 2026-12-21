@@ -10,7 +10,6 @@ function Sidebar() {
     { path: "/add-medicine", label: "Add Medicine", icon: "＋" },
     { path: "/my-medicines", label: "My Medicines", icon: "▤" },
     { path: "/medicine-history", label: "Medicine History", icon: "📋" },
-    { path: "/health-alerts", label: "Health Alerts", icon: "♧" },
     { path: "/reminders", label: "Reminders", icon: "◷" },
     { path: "/health-profile", label: "Health Profile", icon: "◎" },
     { path: "/settings", label: "Settings", icon: "⚙" },

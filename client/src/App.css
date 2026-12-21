@@ -913,108 +913,6 @@ a {
 }
 
 /* ================================
-   HEALTH ALERTS PAGE
-================================ */
-
-.health-alerts-page {
-  padding-top: 28px;
-}
-
-.health-alerts-page .add-page-heading {
-  margin-bottom: 28px;
-}
-
-.health-alerts-page .add-page-heading h1 {
-  color: #174f50;
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-.health-alerts-page .add-page-heading p {
-  color: #829395;
-  font-size: 15px;
-}
-
-.health-alerts-card {
-  max-width: 900px;
-  background: #ffffff;
-  border: 1px solid #e4eeee;
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 6px 24px rgba(30, 100, 100, 0.06);
-}
-
-.health-alerts-card h3 {
-  color: #174f50;
-  font-size: 20px;
-  margin-bottom: 22px;
-}
-
-.health-alert-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 20px;
-  margin-bottom: 14px;
-  background: #f7fbfb;
-  border: 1px solid #e8f1f1;
-  border-radius: 13px;
-  transition: 0.25s ease;
-}
-
-.health-alert-item:hover {
-  background: #effafa;
-  transform: translateY(-2px);
-}
-
-.health-alert-item strong {
-  display: block;
-  color: #294e50;
-  font-size: 16px;
-  margin-bottom: 7px;
-}
-
-.health-alert-item p {
-  color: #829395;
-  font-size: 14px;
-  margin: 0;
-}
-
-.health-alert-item .status-badge {
-  padding: 8px 17px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.health-alert-item .alert-taken {
-  background: #dcf7e9;
-  color: #218653;
-}
-
-.health-alert-item .alert-pending {
-  background: #fff1d6;
-  color: #bd811d;
-}
-
-@media (max-width: 600px) {
-  .health-alerts-card {
-    padding: 18px;
-  }
-
-  .health-alert-item {
-    padding: 15px;
-    align-items: flex-start;
-  }
-
-  .health-alert-item strong {
-    font-size: 14px;
-  }
-}
-
-/* ================================
    MEDICINE REMINDERS PAGE
 ================================ */
 
@@ -1478,20 +1376,144 @@ a {
 }
 
 /* =====================================
-   FIX EXTRA SIDE SPACE IN HEALTH PAGES
+   FIX EXTRA SIDE SPACE IN REMAINING PAGES
 ===================================== */
 
-.health-alerts-page,
 .reminders-page,
 .health-profile-page,
 .settings-page {
   width: 100%;
 }
 
-.health-alerts-card,
 .reminders-card,
 .health-profile-card,
 .settings-card {
   width: 100%;
   max-width: none;
+}
+
+/* REMINDERS - COMPACT 2x2 GRID */
+
+.reminders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.reminders-card {
+  background: #ffffff;
+  border: 1px solid #e3eeee;
+  border-radius: 16px;
+  padding: 19px;
+  min-width: 0;
+  min-height: 180px;
+  box-shadow: 0 5px 18px rgba(25, 100, 100, 0.06);
+  transition: all 0.25s ease;
+}
+
+.reminders-card:hover {
+  transform: translateY(-3px);
+  border-color: #a8dcd6;
+  box-shadow: 0 9px 22px rgba(25, 100, 100, 0.11);
+}
+
+.reminder-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.reminder-card-heading h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: #294b50;
+  margin: 0;
+}
+
+.reminder-card-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 17px;
+}
+
+.upcoming-icon {
+  background: #e8f5ff;
+}
+
+.today-icon {
+  background: #e4f8f3;
+}
+
+.overdue-icon {
+  background: #fff0e8;
+}
+
+.pending-icon {
+  background: #f1edff;
+}
+
+.reminder-count {
+  background: #e8f6f4;
+  color: #078f88;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.reminders-card .dose-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reminders-card .reminder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #edf2f2;
+  border-radius: 10px;
+  background: #faffff;
+}
+
+.reminder-medicine-info strong {
+  color: #334f55;
+  font-size: 13px;
+}
+
+.reminder-medicine-info p {
+  color: #819397;
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+
+.reminders-card .status-badge {
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.reminder-empty {
+  color: #91a1a4;
+  font-size: 12px;
+  padding: 12px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .reminders-grid {
+    grid-template-columns: 1fr;
+  }
 }
