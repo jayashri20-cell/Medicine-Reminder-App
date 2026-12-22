@@ -31,13 +31,11 @@ function Reminders() {
         const data = await response.json();
 
         if (!response.ok) {
-          alert(data.message || "Unable to fetch medicines");
-          return;
+          throw new Error(data.message || "Unable to fetch medicines");
         }
 
         if (!Array.isArray(data)) {
-          alert("Invalid medicine data received.");
-          return;
+          throw new Error("Invalid medicine data received.");
         }
 
         if (isMounted) {
@@ -45,7 +43,9 @@ function Reminders() {
         }
       } catch (error) {
         console.error("Reminders Fetch Error:", error);
-        alert("Unable to connect to server.");
+        if (isMounted) {
+          alert(error.message || "Unable to connect to server.");
+        }
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -60,20 +60,35 @@ function Reminders() {
     };
   }, []);
 
+  // Convert medicine date and time into local date
   const getMedicineDateTime = (medicine) => {
-    const medicineDate = new Date(medicine.date);
+    const dateValue = String(medicine.date || "").slice(0, 10);
+    const [year, month, day] = dateValue.split("-").map(Number);
 
     const [hours, minutes] = (medicine.time || "00:00")
       .split(":")
       .map(Number);
 
+    if (!year || !month || !day) {
+      return new Date(0);
+    }
+
     return new Date(
-      medicineDate.getFullYear(),
-      medicineDate.getMonth(),
-      medicineDate.getDate(),
-      hours,
-      minutes
+      year,
+      month - 1,
+      day,
+      hours || 0,
+      minutes || 0
     );
+  };
+
+  const formatDate = (date) => {
+    const dateValue = String(date || "").slice(0, 10);
+    const [year, month, day] = dateValue.split("-");
+
+    if (!year || !month || !day) return "-";
+
+    return `${day}/${month}/${year}`;
   };
 
   const now = new Date();
@@ -90,22 +105,29 @@ function Reminders() {
     now.getDate() + 1
   );
 
+  // Get all pending medicines
   const pendingMedicines = medicines.filter(
     (medicine) => (medicine.status || "Pending") === "Pending"
   );
 
+  // Today's medicines whose scheduled time has not passed
   const todayMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
+
     return date >= now && date >= todayStart && date < tomorrowStart;
   });
 
+  // Medicines scheduled from tomorrow onwards
   const upcomingMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
+
     return date >= tomorrowStart;
   });
 
+  // Pending medicines whose scheduled time has passed
   const overdueMedicines = pendingMedicines.filter((medicine) => {
     const date = getMedicineDateTime(medicine);
+
     return date < now;
   });
 
@@ -137,7 +159,7 @@ function Reminders() {
               </strong>
 
               <p>
-                {new Date(medicine.date).toLocaleDateString("en-IN")}
+                {formatDate(medicine.date)}
                 {" · "}
                 {medicine.time}
               </p>
@@ -162,6 +184,7 @@ function Reminders() {
         </header>
 
         <section className="medbuddy-content reminders-page">
+
           <div className="add-page-heading">
             <div>
               <h1>Reminders ⏰</h1>
@@ -178,6 +201,7 @@ function Reminders() {
                 <span className="reminder-card-icon upcoming-icon">
                   📅
                 </span>
+
                 <h3>
                   Upcoming Reminders
                   <span className="reminder-count">
@@ -198,6 +222,7 @@ function Reminders() {
                 <span className="reminder-card-icon today-icon">
                   ⏰
                 </span>
+
                 <h3>
                   Today's Reminders
                   <span className="reminder-count">
@@ -218,6 +243,7 @@ function Reminders() {
                 <span className="reminder-card-icon overdue-icon">
                   ⚠️
                 </span>
+
                 <h3>
                   Overdue Reminders
                   <span className="reminder-count">
@@ -238,6 +264,7 @@ function Reminders() {
                 <span className="reminder-card-icon pending-icon">
                   💊
                 </span>
+
                 <h3>
                   All Pending Reminders
                   <span className="reminder-count">

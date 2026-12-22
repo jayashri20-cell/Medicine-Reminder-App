@@ -11,6 +11,12 @@ function MedicineHistory() {
       try {
         const token = localStorage.getItem("token");
 
+        if (!token) {
+          alert("Please login again");
+          setLoading(false);
+          return;
+        }
+
         const response = await fetch(
           "https://medbuddy-backend-ja17.onrender.com/api/medicines",
           {
@@ -27,29 +33,37 @@ function MedicineHistory() {
           return;
         }
 
-        const today = new Date();
+        const medicines = Array.isArray(data) ? data : [];
 
-        const todayMedicines = data.filter((medicine) => {
-          const medicineDate = new Date(medicine.date);
+        // Show all medicines marked as Taken
+        const takenMedicines = medicines
+          .filter((medicine) => medicine.status === "Taken")
+          .sort((a, b) => {
+            return (
+              new Date(`${b.date}T${b.time || "00:00"}`) -
+              new Date(`${a.date}T${a.time || "00:00"}`)
+            );
+          });
 
-          const isToday =
-            medicineDate.getFullYear() === today.getFullYear() &&
-            medicineDate.getMonth() === today.getMonth() &&
-            medicineDate.getDate() === today.getDate();
-
-          return isToday && medicine.status === "Taken";
-        });
-
-        setHistory(todayMedicines);
-      } catch {
-        alert("Unable to connect to server");
-      } finally {
+        setHistory(takenMedicines);
+      } catch (error) {
+  console.error("Medicine History Error:", error);
+  alert("Unable to connect to server");
+}finally {
         setLoading(false);
       }
     };
 
     fetchHistory();
   }, []);
+
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    const [year, month, day] = String(date).slice(0, 10).split("-");
+
+    return `${day}/${month}/${year}`;
+  };
 
   return (
     <div className="medbuddy-layout">
@@ -63,8 +77,10 @@ function MedicineHistory() {
         <div className="medbuddy-content">
           <div className="add-page-heading">
             <div>
-              <h1>Today's Taken Medicines 📋</h1>
-              <p>Medicines marked as Taken for today's schedule.</p>
+              <h1>Medicine History 📋</h1>
+              <p>
+                View all medicines that have been marked as Taken.
+              </p>
             </div>
           </div>
 
@@ -72,7 +88,7 @@ function MedicineHistory() {
             <div className="summary-card">
               <div className="summary-icon green">✓</div>
               <h2>{history.length}</h2>
-              <p>Taken Today</p>
+              <p>Total Medicines Taken</p>
             </div>
           </section>
 
@@ -85,7 +101,7 @@ function MedicineHistory() {
             {loading ? (
               <p>Loading medicine history...</p>
             ) : history.length === 0 ? (
-              <p>No medicines marked as Taken today.</p>
+              <p>No medicines marked as Taken yet.</p>
             ) : (
               <div className="medicine-table">
                 <div className="medicine-table-header">
@@ -99,11 +115,13 @@ function MedicineHistory() {
                   <div className="medicine-table-row" key={item._id}>
                     <span>{item.medicineName}</span>
                     <span>{item.dosage}</span>
+
                     <span>
-                      {new Date(item.date).toLocaleDateString("en-IN")}
+                      {formatDate(item.date)}
                       <br />
                       {item.time}
                     </span>
+
                     <span className="dose-status taken">
                       {item.status}
                     </span>
